@@ -1,0 +1,56 @@
+{
+  "name": "mcp-guardrail-auditor",
+  "version": "1.0.0",
+  "description": "Zero-dependency multi-agent MCP & Skill security auditor with 22 static guardrails, auto-hardening diff generator, SARIF 2.1.0 export, CLI, and interactive browser workbench.",
+  "type": "module",
+  "main": "./src/engine.js",
+  "exports": {
+    ".": "./src/engine.js",
+    "./engine": "./src/engine.js",
+    "./formatters": "./src/formatters.js"
+  },
+  "bin": {
+    "mcp-guardrail-auditor": "./bin/cli.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "scan:vulnerable": "node bin/cli.js scan examples/vulnerable-mcp.json --fix-preview",
+    "scan:hardened": "node bin/cli.js scan examples/hardened-mcp.json",
+    "scan:examples": "node bin/cli.js scan examples"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-security",
+    "agent-security",
+    "prompt-injection",
+    "sarif",
+    "guardrails",
+    "static-analysis",
+    "claude-code",
+    "zero-dependency"
+  ],
+  "author": "Jiarui Liu <jrleo326@gmail.com> (https://github.com/JoyceLeo326)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JoyceLeo326/mcp-guardrail-auditor.git"
+  },
+  "homepage": "https://joyceleo326.github.io/mcp-guardrail-auditor/",
+  "bugs": {
+    "url": "https://github.com/JoyceLeo326/mcp-guardrail-auditor/issues"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "index.html",
+    "styles.css",
+    "app.js",
+    "LICENSE",
+    "README.md"
+  ]
+}

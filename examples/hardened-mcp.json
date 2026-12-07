@@ -1,0 +1,41 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@0.6.2",
+        "${PROJECT_WORKSPACE}/src"
+      ],
+      "inherit_all_env": false,
+      "allowedTools": [
+        "read_file",
+        "list_directory",
+        "search_files"
+      ]
+    },
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github@0.6.2"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+    "local-inspector": {
+      "url": "http://127.0.0.1:4100/sse",
+      "host": "127.0.0.1"
+    },
+    "remote-docs": {
+      "url": "https://mcp.docs.example.com/sse",
+      "headers": {
+        "Authorization": "Bearer ${MCP_DOCS_BEARER_TOKEN}"
+      }
+    }
+  },
+  "approvalMode": "on-request",
+  "sandbox": true,
+  "allow_all_tools": false
+}

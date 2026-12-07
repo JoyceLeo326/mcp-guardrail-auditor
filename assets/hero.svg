@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="MCP Guardrail Auditor Cover">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b14"/>
+      <stop offset="55%" stop-color="#0b172a"/>
+      <stop offset="100%" stop-color="#082032"/>
+    </linearGradient>
+    <linearGradient id="cy" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="76%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots1" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#64748b" fill-opacity="0.22"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="400" rx="20" fill="url(#bg1)"/>
+  <rect width="1200" height="400" rx="20" fill="url(#dots1)"/>
+  <rect width="1200" height="400" rx="20" fill="url(#g1)"/>
+  <rect x="1" y="1" width="1198" height="398" rx="19" fill="none" stroke="#22d3ee" stroke-opacity="0.25" stroke-width="1.5"/>
+
+  <!-- Left Typography -->
+  <rect x="56" y="54" width="290" height="30" rx="15" fill="#0e293b" stroke="#22d3ee" stroke-opacity="0.45"/>
+  <circle cx="74" cy="69" r="4.5" fill="#34d399"/>
+  <text x="88" y="74" fill="#a5f3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600">22 STATIC RULES · SARIF 2.1.0 · ZERO DEPS</text>
+
+  <text x="56" y="150" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="46" font-weight="800" letter-spacing="-0.8">MCP Guardrail</text>
+  <text x="56" y="202" fill="url(#cy)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="46" font-weight="800" letter-spacing="-0.8">Auditor</text>
+
+  <text x="56" y="248" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17">Universal security scanner &amp; auto-hardening diff generator for</text>
+  <text x="56" y="274" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17">mcp_config.json, SKILL.md, AGENTS.md &amp; AI coding setups.</text>
+
+  <!-- Category Pills -->
+  <g font-family="ui-monospace, monospace" font-size="12" font-weight="600">
+    <rect x="56" y="308" width="94" height="28" rx="8" fill="#1e1b2e" stroke="#f43f5e" stroke-opacity="0.6"/>
+    <text x="103" y="326" fill="#fda4af" text-anchor="middle">SECRETS</text>
+    <rect x="160" y="308" width="128" height="28" rx="8" fill="#1e2430" stroke="#f59e0b" stroke-opacity="0.6"/>
+    <text x="224" y="326" fill="#fcd34d" text-anchor="middle">SUPPLY CHAIN</text>
+    <rect x="298" y="308" width="120" height="28" rx="8" fill="#12263a" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="358" y="326" fill="#7dd3fc" text-anchor="middle">PERMISSIONS</text>
+    <rect x="428" y="308" width="150" height="28" rx="8" fill="#1c1936" stroke="#a78bfa" stroke-opacity="0.6"/>
+    <text x="503" y="326" fill="#c4b5fd" text-anchor="middle">PROMPT INJECTION</text>
+  </g>
+
+  <!-- Right Live Audit Telemetry Card -->
+  <rect x="650" y="48" width="496" height="304" rx="16" fill="#091322" fill-opacity="0.92" stroke="#1e3a5f" stroke-width="1.5"/>
+  <circle cx="676" cy="72" r="5" fill="#f43f5e"/>
+  <circle cx="694" cy="72" r="5" fill="#f59e0b"/>
+  <circle cx="712" cy="72" r="5" fill="#34d399"/>
+  <text x="734" y="76" fill="#64748b" font-family="ui-monospace, monospace" font-size="12">guardrail scan ./mcp_config.json --fix-preview</text>
+  <line x1="650" y1="92" x2="1146" y2="92" stroke="#1e293b"/>
+
+  <!-- Radial Gauge -->
+  <circle cx="754" cy="202" r="64" fill="none" stroke="#1e293b" stroke-width="12"/>
+  <circle cx="754" cy="202" r="64" fill="none" stroke="url(#cy)" stroke-width="12" stroke-dasharray="345 402" stroke-linecap="round" transform="rotate(-90 754 202)"/>
+  <text x="754" y="198" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="36" font-weight="800" text-anchor="middle">96</text>
+  <text x="754" y="224" fill="#34d399" font-family="ui-monospace, monospace" font-size="13" font-weight="700" text-anchor="middle">GRADE A · HARDENED</text>
+
+  <!-- Diff Preview Rows -->
+  <g font-family="ui-monospace, monospace" font-size="11.5">
+    <rect x="844" y="114" width="282" height="32" rx="6" fill="#2d121c" stroke="#f43f5e" stroke-opacity="0.4"/>
+    <text x="856" y="134" fill="#fda4af">- "API_KEY": "sk-live-98fa..."</text>
+    <rect x="844" y="152" width="282" height="32" rx="6" fill="#0d2b24" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="856" y="172" fill="#6ee7b7">+ "API_KEY": "${API_KEY}"</text>
+    <rect x="844" y="196" width="282" height="32" rx="6" fill="#2d121c" stroke="#f59e0b" stroke-opacity="0.4"/>
+    <text x="856" y="216" fill="#fde68a">- "npx", "-y", "mcp-fs"</text>
+    <rect x="844" y="234" width="282" height="32" rx="6" fill="#0d2b24" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="856" y="254" fill="#6ee7b7">+ "npx", "-y", "mcp-fs@1.4.2"</text>
+    <rect x="844" y="280" width="282" height="50" rx="8" fill="#0f2338" stroke="#38bdf8" stroke-opacity="0.35"/>
+    <text x="858" y="301" fill="#7dd3fc">0 CRITICAL · 0 HIGH · AUTO-PATCHED</text>
+    <text x="858" y="320" fill="#94a3b8">Export: SARIF 2.1.0 | JSON | MD</text>
+  </g>
+</svg>

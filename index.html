@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCP Guardrail Auditor — Multi-Agent MCP &amp; Skill Security Workbench</title>
+    <meta
+      name="description"
+      content="Zero-dependency static security auditor and auto-hardening workbench for MCP configurations, SKILL.md, AGENTS.md, and coding agent policies. 22 high-precision rules across 5 risk domains."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M14 2.5L23.5 6.4V13.3C23.5 19.2 19.5 23.8 14 25.5C8.5 23.8 4.5 19.2 4.5 13.3V6.4L14 2.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                fill="rgba(56, 189, 248, 0.12)"
+              />
+              <path
+                d="M10.2 14.1L12.8 16.7L18.2 11.2"
+                stroke="#34d399"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <h1>MCP Guardrail Auditor</h1>
+              <span class="badge badge-version" id="engineVersionBadge">v1.0.0</span>
+              <span class="badge badge-zero">22 Rules · Zero Deps · 100% Local</span>
+            </div>
+            <p class="brand-subtitle">
+              Multi-agent MCP &amp; Skill static security workbench with real-time SARIF 2.1.0 &amp; Auto-Hardening Diff
+            </p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="gate-control" title="Policy gate severity threshold">
+            <span class="gate-label">Fail Gate</span>
+            <select id="failOnSelect" class="select-input">
+              <option value="critical">Critical</option>
+              <option value="high" selected>High+</option>
+              <option value="medium">Medium+</option>
+              <option value="low">Low+</option>
+            </select>
+          </label>
+
+          <div class="export-group" role="group" aria-label="Export reports">
+            <button type="button" class="btn btn-secondary" id="exportSarifBtn" title="Download SARIF 2.1.0 report">
+              SARIF 2.1.0
+            </button>
+            <button type="button" class="btn btn-secondary" id="exportMarkdownBtn" title="Download Markdown report">
+              Markdown
+            </button>
+            <button type="button" class="btn btn-secondary" id="exportJsonBtn" title="Download JSON report">
+              JSON
+            </button>
+          </div>
+
+          <a
+            href="https://github.com/JoyceLeo326/mcp-guardrail-auditor"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost"
+            title="View source on GitHub"
+          >
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Presets & File Ribbon -->
+      <section class="preset-bar" aria-label="Sample presets and file controls">
+        <div class="preset-group">
+          <span class="ribbon-label">Presets</span>
+          <button type="button" class="preset-btn active" data-preset="leakyMcp">
+            Leaky MCP Config
+          </button>
+          <button type="button" class="preset-btn" data-preset="poisonedSkill">
+            Poisoned SKILL.md
+          </button>
+          <button type="button" class="preset-btn" data-preset="overPrivilegedAgent">
+            Over-Privileged Coding Agent
+          </button>
+          <button type="button" class="preset-btn preset-btn-safe" data-preset="hardenedBaseline">
+            Hardened Baseline
+          </button>
+          <span class="preset-modified-pill" id="modifiedBadge" hidden>Modified</span>
+        </div>
+
+        <div class="file-controls">
+          <label class="filename-box" title="Target filename used in audit reports and diff headers">
+            <span class="filename-prefix">File</span>
+            <input
+              type="text"
+              id="filenameInput"
+              value="mcp_config.json"
+              spellcheck="false"
+              aria-label="Target filename"
+            />
+          </label>
+          <label class="btn btn-secondary upload-label" title="Upload a local MCP config or skill file (stays 100% in browser)">
+            Upload File
+            <input
+              type="file"
+              id="fileUploadInput"
+              accept=".json,.md,.txt,.env,.yaml,.yml,.cursorrules,.sh,.js,.ts"
+              hidden
+            />
+          </label>
+        </div>
+      </section>
+
+      <!-- Executive Telemetry Strip -->
+      <section class="telemetry-grid" aria-label="Audit score and risk telemetry">
+        <!-- Radial SVG Score Gauge -->
+        <article class="card gauge-card">
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 132 132" role="img" aria-label="Security score gauge">
+              <circle class="gauge-track" cx="66" cy="66" r="54" />
+              <circle
+                class="gauge-progress"
+                id="scoreGaugeArc"
+                cx="66"
+                cy="66"
+                r="54"
+                stroke-dasharray="339.292"
+                stroke-dashoffset="339.292"
+              />
+            </svg>
+            <div class="gauge-center">
+              <span class="gauge-score" id="scoreValue">0</span>
+              <span class="gauge-max">/ 100</span>
+            </div>
+          </div>
+          <div class="gauge-meta">
+            <div class="gauge-badges">
+              <span class="grade-pill" id="gradeBadge">F</span>
+              <span class="status-pill" id="statusBadge">FAIL</span>
+            </div>
+            <h2 class="gauge-heading" id="scoreHeadline">Critical Exposure Detected</h2>
+            <p class="gauge-caption" id="scoreCaption">
+              0 findings across 5 security domains
+            </p>
+          </div>
+        </article>
+
+        <!-- Severity Counters -->
+        <article class="card severity-card">
+          <div class="card-header-mini">
+            <h2>Severity Breakdown</h2>
+            <span class="hint-text">Click to filter</span>
+          </div>
+          <div class="severity-tiles">
+            <button type="button" class="sev-tile sev-critical" data-sev-filter="critical">
+              <span class="sev-tile-count" id="countCritical">0</span>
+              <span class="sev-tile-label">Critical</span>
+            </button>
+            <button type="button" class="sev-tile sev-high" data-sev-filter="high">
+              <span class="sev-tile-count" id="countHigh">0</span>
+              <span class="sev-tile-label">High</span>
+            </button>
+            <button type="button" class="sev-tile sev-medium" data-sev-filter="medium">
+              <span class="sev-tile-count" id="countMedium">0</span>
+              <span class="sev-tile-label">Medium</span>
+            </button>
+            <button type="button" class="sev-tile sev-low" data-sev-filter="low">
+              <span class="sev-tile-count" id="countLow">0</span>
+              <span class="sev-tile-label">Low</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Category Risk Bars -->
+        <article class="card category-card">
+          <div class="card-header-mini">
+            <h2>Category Risk Profile</h2>
+            <span class="hint-text">5 Guardrail Domains</span>
+          </div>
+          <div class="category-bars" id="categoryBars"></div>
+        </article>
+      </section>
+
+      <!-- Main Split Workspace -->
+      <section class="workspace-grid">
+        <!-- Left: Live Line-Numbered Editor -->
+        <div class="card editor-pane" id="dropZone">
+          <div class="pane-header">
+            <div class="pane-title-group">
+              <h2>Live Config &amp; Skill Inspector</h2>
+              <span class="live-dot" title="Real-time scanning active">Live Scan</span>
+            </div>
+            <div class="pane-actions">
+              <button type="button" class="btn btn-xs btn-secondary" id="formatJsonBtn" title="Pretty-print JSON">
+                Format JSON
+              </button>
+              <button type="button" class="btn btn-xs btn-primary" id="quickHardenBtn" title="Inspect Auto-Hardening Diff">
+                Auto-Harden →
+              </button>
+            </div>
+          </div>
+
+          <div class="editor-shell">
+            <div class="editor-gutter" id="editorGutter" aria-hidden="true"></div>
+            <textarea
+              id="codeInput"
+              class="editor-textarea"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              aria-label="Configuration or Skill source editor"
+              placeholder="Paste mcp_config.json, SKILL.md, AGENTS.md, .cursorrules, or drop a file here..."
+            ></textarea>
+          </div>
+
+          <div class="editor-footer">
+            <span id="editorStats">0 lines · 0 bytes</span>
+            <span class="privacy-note">Processed locally in-browser · Never uploaded</span>
+          </div>
+        </div>
+
+        <!-- Right: Findings / Diff / Rules Tabs -->
+        <div class="card inspector-pane">
+          <div class="tab-bar" role="tablist">
+            <button
+              type="button"
+              class="tab-btn active"
+              role="tab"
+              aria-selected="true"
+              data-tab="findings"
+            >
+              Findings <span class="tab-count" id="tabFindingsCount">0</span>
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              data-tab="diff"
+            >
+              Auto-Hardening Diff <span class="tab-count tab-count-accent" id="tabChangesCount">0</span>
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              data-tab="rules"
+            >
+              Rule Matrix <span class="tab-count">22</span>
+            </button>
+          </div>
+
+          <!-- Tab 1: Findings -->
+          <div class="tab-panel active" id="panel-findings" role="tabpanel">
+            <div class="filter-bar">
+              <div class="sev-pills" role="group" aria-label="Filter by severity">
+                <button type="button" class="pill active" data-filter="all">All</button>
+                <button type="button" class="pill pill-critical" data-filter="critical">Critical</button>
+                <button type="button" class="pill pill-high" data-filter="high">High</button>
+                <button type="button" class="pill pill-medium" data-filter="medium">Medium</button>
+                <button type="button" class="pill pill-low" data-filter="low">Low</button>
+              </div>
+              <select id="categoryFilter" class="select-input select-sm" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="SECRETS">Secrets</option>
+                <option value="SUPPLY_CHAIN">Supply Chain</option>
+                <option value="PERMISSIONS">Permissions</option>
+                <option value="PROMPT_INJECTION">Prompt Injection</option>
+                <option value="DESTRUCTIVE_OPS">Destructive Ops</option>
+              </select>
+            </div>
+            <div class="findings-list" id="findingsList"></div>
+          </div>
+
+          <!-- Tab 2: Auto-Hardening Diff -->
+          <div class="tab-panel" id="panel-diff" role="tabpanel">
+            <div class="diff-toolbar">
+              <div class="diff-mode-group">
+                <button type="button" class="pill active" data-diff-mode="split">Side-by-Side</button>
+                <button type="button" class="pill" data-diff-mode="unified">Unified Diff</button>
+              </div>
+              <div class="diff-actions">
+                <button type="button" class="btn btn-xs btn-secondary" id="copyHardenedBtn">
+                  Copy Hardened
+                </button>
+                <button type="button" class="btn btn-xs btn-emerald" id="applyHardenedBtn">
+                  Apply to Editor
+                </button>
+              </div>
+            </div>
+
+            <div class="hardening-summary" id="hardeningSummary"></div>
+            <div class="diff-container" id="diffContainer"></div>
+          </div>
+
+          <!-- Tab 3: Rule Matrix -->
+          <div class="tab-panel" id="panel-rules" role="tabpanel">
+            <div class="filter-bar">
+              <input
+                type="search"
+                id="ruleSearchInput"
+                class="search-input"
+                placeholder="Search 22 rules by ID, CWE, OWASP, or keyword..."
+                aria-label="Search security rules"
+              />
+            </div>
+            <div class="rules-list" id="rulesList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>
+          Built by <strong>Jiarui Liu</strong> (<a href="https://github.com/JoyceLeo326" target="_blank" rel="noopener noreferrer">@JoyceLeo326</a>) · MIT License
+        </span>
+        <span>
+          Inspired by <a href="https://github.com/affaan-m/agentshield" target="_blank" rel="noopener noreferrer">affaan-m/agentshield</a> &amp; <a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener noreferrer">garrytan/gstack</a>
+        </span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
