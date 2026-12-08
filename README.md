@@ -226,7 +226,7 @@ mcp-guardrail-auditor/
 
 This project was inspired by the pioneering work of:
 
-- **[`affaan-m/agentshield`](https://github.com/affaan-m/agentshield)** *(Cerebral Valley Claude Code Hackathon)* — for highlighting static security auditing across AI agent configurations, hooks, and MCP ecosystems.
+- **[`affaan-m/agentshield`](https://github.com/affaan-m/agentshield)** — for highlighting static security auditing across AI agent configurations, hooks, and MCP ecosystems.
 - **[`garrytan/gstack`](https://github.com/garrytan/gstack)** — for demonstrating crisp, opinionated developer-workflow ergonomics and structured skill governance for agentic coding.
 
 **`mcp-guardrail-auditor`** was independently architected from scratch as a universal, zero-dependency, dual-runtime (Node.js ESM + Browser Native ESM) multi-agent MCP & Skill security auditor featuring 22 OWASP Agentic / CWE-mapped rules, SARIF 2.1.0 output, an Auto-Hardening Diff generator, and a client-side GitHub Pages workbench.
